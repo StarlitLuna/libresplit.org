@@ -17,7 +17,6 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue>();
 
 export function ThemeProvider(props: ParentProps) {
-    // oxlint-disable-next-line solid/reactivity -- This is documented makePersisted usage
     const [theme, setTheme] = makePersisted(createSignal<Theme>("system"), {
         name: "theme",
         serialize: (value: Theme) => value,
